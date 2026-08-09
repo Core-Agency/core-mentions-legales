@@ -1,0 +1,271 @@
+/* ==========================================================================
+   CORE — MENTIONS LEGALES
+   --------------------------------------------------------------------------
+   Charte de Core : violet #6355e0 unique accent, lavande, Lexend Deca.
+   Jetons repris de site/src/styles/01-tokens.css de core-agency.be.
+   Le formulaire a gauche, le document produit a droite — on voit le texte
+   se construire en tapant.
+   ========================================================================== */
+
+/* Polices embarquees, jamais appelees chez Google : un appel externe
+   romprait la promesse « aucune requete reseau ». Licence OFL, voir
+   fonts/LICENCE-DES-POLICES.md. */
+@font-face {
+  font-family: 'Lexend Deca';
+  src: url('../fonts/lexend-deca-400.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Lexend Deca';
+  src: url('../fonts/lexend-deca-700.woff2') format('woff2');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+
+/* `[hidden]` a une specificite nulle : toute classe posant un `display` le
+   bat. On le verrouille ici — les deux documents en dependent. */
+[hidden] { display: none !important; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --papier: #F1EFFD;
+  --carte:  #FFFFFF;
+  --encre:  #0E0E12;
+  --douce:  #6B6B7A;
+  --filet:  rgba(14, 14, 18, .12);
+  --accent: #6355E0;
+  --accent-pale: #E7E3FB;
+  --alerte: #8A6D1F;
+  --alerte-pale: #FBF3DD;
+  --rayon: 10px;
+  --ui: 'Lexend Deca', -apple-system, "Segoe UI", Roboto, system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--ui);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--encre);
+  background: var(--papier);
+  -webkit-font-smoothing: antialiased;
+}
+
+.entete { max-width: 1240px; margin: 0 auto; padding: 2rem 1.5rem 0; }
+.entete__marque { display: flex; align-items: center; gap: .8rem; }
+.signe { display: block; border-radius: 7px; }
+.entete h1 { margin: 0; font-size: 1.28rem; font-weight: 700; letter-spacing: -.02em; }
+.entete p { margin: .1rem 0 0; font-size: .87rem; color: var(--douce); }
+.entete__lien { color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; }
+.entete__lien:hover { color: var(--encre); }
+.entete__tiret { color: #6355E0; }
+
+.alerte {
+  max-width: 1240px;
+  margin: 1.4rem auto 0;
+  padding: .9rem 1.1rem;
+  font-size: .85rem;
+  line-height: 1.55;
+  color: var(--alerte);
+  background: var(--alerte-pale);
+  border-left: 3px solid #D9A82B;
+  border-radius: 0 8px 8px 0;
+}
+.alerte strong { color: #6B5316; }
+
+.page {
+  display: grid;
+  grid-template-columns: 440px 1fr;
+  gap: 1.4rem;
+  align-items: start;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 1.4rem 1.5rem 3rem;
+}
+
+/* ------------------------------------------------------- FORMULAIRE */
+
+.panneau { min-width: 0; }
+
+.bloc {
+  margin-bottom: 1rem;
+  padding: 1.2rem 1.3rem;
+  background: var(--carte);
+  border: 1px solid var(--filet);
+  border-radius: var(--rayon);
+}
+.bloc__titre {
+  margin: 0 0 .9rem;
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--accent);
+}
+.bloc__aide {
+  margin: 0 0 .9rem;
+  font-size: .79rem;
+  line-height: 1.5;
+  color: var(--douce);
+}
+
+.rangee { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.champ { display: block; margin-bottom: .8rem; }
+.champ__nom {
+  display: block;
+  margin-bottom: .3rem;
+  font-size: .77rem;
+  font-weight: 600;
+  color: var(--douce);
+}
+.saisie {
+  width: 100%;
+  padding: .5rem .65rem;
+  font: inherit;
+  font-size: .88rem;
+  color: var(--encre);
+  background: var(--papier);
+  border: 1px solid var(--filet);
+  border-radius: 7px;
+}
+.saisie:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.saisie--zone { resize: vertical; line-height: 1.45; }
+
+.champ--case {
+  display: flex;
+  gap: .6rem;
+  align-items: flex-start;
+  padding: .7rem .8rem;
+  background: var(--papier);
+  border: 1px solid var(--filet);
+  border-radius: 8px;
+  font-size: .84rem;
+  cursor: pointer;
+}
+.champ--case input { margin-top: .2rem; accent-color: var(--accent); }
+.champ__aide {
+  display: block;
+  margin-top: .25rem;
+  font-size: .77rem;
+  line-height: 1.45;
+  color: var(--douce);
+}
+
+.cases {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .45rem;
+  margin-bottom: 1rem;
+}
+.case {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  padding: .45rem .6rem;
+  font-size: .83rem;
+  background: var(--papier);
+  border: 1px solid var(--filet);
+  border-radius: 7px;
+  cursor: pointer;
+}
+.case input { accent-color: var(--accent); }
+.case:hover { border-color: var(--accent); }
+
+/* --------------------------------------------------------- SORTIES */
+
+.sorties { min-width: 0; position: sticky; top: 1.4rem; }
+
+.onglets { display: flex; gap: .4rem; margin-bottom: .7rem; }
+.onglet {
+  padding: .5rem .9rem;
+  font: inherit;
+  font-size: .84rem;
+  font-weight: 600;
+  color: var(--douce);
+  background: transparent;
+  border: 1px solid var(--filet);
+  border-radius: 7px;
+  cursor: pointer;
+}
+.onglet--actif {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.barre { display: flex; align-items: center; gap: .5rem; margin-bottom: .7rem; }
+.bouton {
+  padding: .5rem .9rem;
+  font: inherit;
+  font-size: .84rem;
+  font-weight: 550;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.bouton--plein { color: #fff; background: var(--accent); }
+.bouton--plein:hover { background: #5344D4; }
+.bouton--discret { color: var(--encre); background: var(--carte); border-color: var(--filet); }
+.bouton--discret:hover { border-color: var(--accent); color: var(--accent); }
+.etat { font-size: .8rem; color: var(--accent); }
+
+.document {
+  max-height: calc(100vh - 12rem);
+  overflow-y: auto;
+  padding: 2rem 2.2rem;
+  background: var(--carte);
+  border: 1px solid var(--filet);
+  border-radius: var(--rayon);
+  font-size: .92rem;
+  line-height: 1.65;
+}
+.document h1 { margin: 0 0 1.2rem; font-size: 1.5rem; letter-spacing: -.02em; }
+.document h2 {
+  margin: 1.8rem 0 .6rem;
+  font-size: .95rem;
+  letter-spacing: -.01em;
+}
+.document h2:first-of-type { margin-top: 1.2rem; }
+.document p, .document ul { margin: 0 0 .9rem; }
+.document ul { padding-left: 1.2rem; }
+.document li { margin-bottom: .3rem; }
+.document table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: .82rem;
+}
+.document th, .document td {
+  padding: .5rem .55rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--filet);
+}
+.document th { color: var(--douce); font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; }
+/* Un champ laisse vide se voit : le document ne doit jamais partir en
+   ligne avec un trou silencieux. */
+.document mark { padding: 0 .25rem; background: var(--alerte-pale); color: var(--alerte); border-radius: 3px; }
+
+/* ------------------------------------------------------------ PIED */
+
+.pied { max-width: 1240px; margin: 0 auto; padding: 0 1.5rem 3rem; font-size: .8rem; color: var(--douce); }
+.pied p { margin: 0 0 .5rem; max-width: 68ch; }
+.pied a { color: var(--encre); }
+.pied__avertissement {
+  padding: .6rem .8rem;
+  background: var(--carte);
+  border-left: 2px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+}
+
+@media (max-width: 1040px) {
+  .page { grid-template-columns: 1fr; }
+  .sorties { position: static; }
+  .document { max-height: none; }
+}
+@media (max-width: 600px) {
+  .rangee, .cases { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

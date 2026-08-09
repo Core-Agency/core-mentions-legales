@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Core — Mentions légales | modèle belge, RGPD, dans le navigateur</title>
+<meta name="description" content="Générateur de mentions légales et de politique de confidentialité pour une entreprise belge. Modèle à faire relire, produit dans votre navigateur : aucune donnée n'est envoyée nulle part.">
+<meta name="theme-color" content="#F1EFFD">
+<link rel="stylesheet" href="css/mentions.css">
+<link rel="icon" href="img/core-mark-32.png" sizes="32x32">
+<link rel="icon" href="img/core-mark-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="img/core-mark-512.png">
+</head>
+<body>
+
+<header class="entete">
+  <div class="entete__marque">
+    <img class="signe" src="img/core-mark-192.png" width="30" height="30" alt="" aria-hidden="true">
+    <div>
+      <h1>Core <span class="entete__tiret">—</span> Mentions légales</h1>
+      <p>
+        <a class="entete__lien" href="https://core-agency.be" target="_blank" rel="noopener">core-agency.be</a>
+        — un modèle belge à faire relire. Rien ne sort de votre navigateur.
+      </p>
+    </div>
+  </div>
+</header>
+
+<p class="alerte" role="note">
+  <strong>Ceci est un modèle, pas un document prêt à publier.</strong>
+  Il rassemble les mentions qu'impose le Code de droit économique et les
+  informations qu'exige l'article 13 du RGPD. Votre situation peut en demander
+  d'autres — profession réglementée, vente en ligne, traitement de données
+  sensibles, transfert hors Union européenne. <strong>Faites-le relire</strong>
+  avant de le mettre en ligne. Ce n'est pas un conseil juridique.
+</p>
+
+<main class="page">
+
+  <!-- ============================================== FORMULAIRE -->
+  <form class="panneau" id="formulaire" autocomplete="off">
+
+    <section class="bloc">
+      <h2 class="bloc__titre">L'entreprise</h2>
+
+      <label class="champ">
+        <span class="champ__nom">Dénomination</span>
+        <input id="nom" class="saisie" type="text" placeholder="Core">
+      </label>
+
+      <div class="rangee">
+        <label class="champ">
+          <span class="champ__nom">Forme juridique</span>
+          <select id="forme" class="saisie">
+            <option value="">— indépendant, personne physique</option>
+            <option value="SRL">SRL — société à responsabilité limitée</option>
+            <option value="SA">SA — société anonyme</option>
+            <option value="SC">SC — société coopérative</option>
+            <option value="SNC">SNC — société en nom collectif</option>
+            <option value="ASBL">ASBL — association sans but lucratif</option>
+          </select>
+        </label>
+        <label class="champ">
+          <span class="champ__nom">N° d'entreprise (BCE)</span>
+          <input id="bce" class="saisie" type="text" placeholder="0123.456.749">
+        </label>
+      </div>
+
+      <label class="champ">
+        <span class="champ__nom">Adresse du siège</span>
+        <textarea id="adresse" class="saisie saisie--zone" rows="3" placeholder="Rue et numéro&#10;Code postal, ville&#10;Belgique"></textarea>
+      </label>
+
+      <div class="rangee">
+        <label class="champ">
+          <span class="champ__nom">E-mail</span>
+          <input id="email" class="saisie" type="email" placeholder="contact@exemple.be">
+        </label>
+        <label class="champ">
+          <span class="champ__nom">Téléphone</span>
+          <input id="tel" class="saisie" type="tel" placeholder="+32 ...">
+        </label>
+      </div>
+
+      <div class="rangee">
+        <label class="champ">
+          <span class="champ__nom">Adresse du site</span>
+          <input id="site" class="saisie" type="text" placeholder="exemple.be">
+        </label>
+        <label class="champ">
+          <span class="champ__nom">Éditeur responsable</span>
+          <input id="editeur" class="saisie" type="text" placeholder="Prénom Nom">
+        </label>
+      </div>
+
+      <label class="champ champ--case">
+        <input id="assujetti" type="checkbox" checked>
+        <span>
+          <strong>Assujetti à la TVA</strong>
+          <span class="champ__aide">Décochez si vous relevez de la franchise
+          (art. 56<i>bis</i>) : le numéro de TVA ne sera pas mentionné.</span>
+        </span>
+      </label>
+    </section>
+
+    <section class="bloc">
+      <h2 class="bloc__titre">L'hébergeur</h2>
+      <div class="rangee">
+        <label class="champ">
+          <span class="champ__nom">Nom</span>
+          <input id="hebNom" class="saisie" type="text" placeholder="Cloudflare, Inc.">
+        </label>
+        <label class="champ">
+          <span class="champ__nom">Adresse</span>
+          <input id="hebAdresse" class="saisie" type="text" placeholder="101 Townsend St, San Francisco, CA 94107, USA">
+        </label>
+      </div>
+    </section>
+
+    <section class="bloc">
+      <h2 class="bloc__titre">Ce que fait le site</h2>
+      <p class="bloc__aide">
+        Chaque case cochée ajoute un traitement décrit dans la politique de
+        confidentialité : sa finalité, sa base légale et sa durée de conservation.
+      </p>
+
+      <div class="cases">
+        <label class="case"><input type="checkbox" id="fContact" checked><span>Formulaire de contact</span></label>
+        <label class="case"><input type="checkbox" id="fDevis"><span>Demande de devis</span></label>
+        <label class="case"><input type="checkbox" id="fNewsletter"><span>Lettre d'information</span></label>
+        <label class="case"><input type="checkbox" id="fCommande"><span>Commande ou réservation en ligne</span></label>
+        <label class="case"><input type="checkbox" id="fCompte"><span>Comptes utilisateurs</span></label>
+        <label class="case"><input type="checkbox" id="fMesure"><span>Mesure d'audience</span></label>
+        <label class="case"><input type="checkbox" id="fCarte"><span>Carte ou plan intégré</span></label>
+        <label class="case"><input type="checkbox" id="fSociaux"><span>Widgets de réseaux sociaux</span></label>
+      </div>
+
+      <label class="champ champ--case">
+        <input id="horsUe" type="checkbox">
+        <span>
+          <strong>Des données partent hors de l'Union européenne</strong>
+          <span class="champ__aide">Hébergeur, service d'envoi d'e-mails ou
+          mesure d'audience établis hors UE. Ajoute la section sur les
+          transferts et leur encadrement.</span>
+        </span>
+      </label>
+    </section>
+
+    <section class="bloc">
+      <h2 class="bloc__titre">Délégué à la protection des données</h2>
+      <label class="champ">
+        <span class="champ__nom">Contact — laissez vide si vous n'en avez pas désigné</span>
+        <input id="dpo" class="saisie" type="text" placeholder="dpo@exemple.be">
+      </label>
+      <p class="bloc__aide">
+        La désignation n'est obligatoire que dans trois cas : autorité publique,
+        suivi à grande échelle, ou traitement à grande échelle de données
+        sensibles. Une petite entreprise n'en a généralement pas.
+      </p>
+    </section>
+  </form>
+
+  <!-- ============================================== RESULTATS -->
+  <div class="sorties">
+
+    <div class="onglets" role="tablist">
+      <button class="onglet onglet--actif" id="ongletML" role="tab" aria-selected="true" type="button">Mentions légales</button>
+      <button class="onglet" id="ongletPC" role="tab" aria-selected="false" type="button">Politique de confidentialité</button>
+    </div>
+
+    <div class="barre">
+      <button id="copier" class="bouton bouton--plein" type="button">Copier le texte</button>
+      <button id="telecharger" class="bouton bouton--discret" type="button">Télécharger en HTML</button>
+      <span class="etat" id="etat" role="status"></span>
+    </div>
+
+    <article class="document" id="documentML"></article>
+    <article class="document" id="documentPC" hidden></article>
+  </div>
+
+</main>
+
+<footer class="pied">
+  <p>
+    Tout est produit dans votre navigateur. Le nom de votre entreprise, votre
+    adresse et votre numéro BCE ne sont envoyés nulle part — ouvrez l'onglet
+    « Réseau » de vos outils de développement, il restera vide.
+  </p>
+  <p class="pied__avertissement">
+    Modèle fourni à titre indicatif, sans garantie de conformité à votre
+    situation. Il ne remplace pas l'avis d'un juriste. En cas de litige, c'est
+    le texte légal qui fait foi.
+  </p>
+  <p class="pied__signature">
+    <a href="https://github.com/Core-Agency/core-mentions-legales">Code source</a> ·
+    construit par <a href="https://core-agency.be">Core</a>
+  </p>
+</footer>
+
+<script src="js/mentions.js"></script>
+</body>
+</html>
